@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FrameCalc v16.4</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <header>
+      <h1>FrameCalc v16.4</h1>
+      <p>Professionelles Fenster-Mess- und Kalkulationstool</p>
+    </header>
+
+    <main>
+      <section id="project-info">
+        <h2>Projektdaten</h2>
+        <label>Kommission: <input type="text" id="kommission"></label><br>
+        <label>Anschrift: <input type="text" id="anschrift"></label><br>
+      </section>
+
+      <section id="window-entry">
+        <h2>Fenster hinzufügen</h2>
+        <form id="windowForm">
+          <label>Raumbezeichnung: <input type="text" id="raum"></label><br>
+          <label>Außenmaß (B x H in mm): <input type="text" id="aussen"></label><br>
+          <label>Innenmaß (B x H in mm): <input type="text" id="innen"></label><br>
+          <label>Stichmaß A-I: <input type="text" id="stich_ai"></label><br>
+          <label>Stichmaß I-A: <input type="text" id="stich_ia"></label><br>
+          <label>Aufkantung: <input type="number" id="aufkantung"></label><br>
+          <label>Fenstertyp:
+            <select id="fenstertyp">
+              <option value="standard">Standard</option>
+              <option value="rae">RAE</option>
+              <option value="vorbau">Vorbaurollladen</option>
+            </select>
+          </label><br>
+          <label>Foto hinzufügen: <input type="file" id="foto" accept="image/*" capture="environment"></label><br>
+          <button type="button" onclick="addWindow()">Fenster speichern</button>
+        </form>
+      </section>
+
+      <section id="results">
+        <h2>Gespeicherte Fenster</h2>
+        <ul id="windowList"></ul>
+        <button onclick="downloadPDF()">PDF Export</button>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
